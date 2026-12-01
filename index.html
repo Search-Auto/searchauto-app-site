@@ -110,7 +110,7 @@
       .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; transform: scaleX(-1); }
       .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 23, 43, 0.7) 0%, rgba(15, 23, 43, 0.3) 60%, rgba(15, 23, 43, 0.5) 100%), linear-gradient(0deg, var(--navy) 0%, rgba(15,23,43,0) 40%); }
       .hero .wrap { position: relative; padding-top: 88px; padding-bottom: 56px; }
-      .hero h1 { font-size: clamp(44px, 6.4vw, 84px); font-weight: 900; letter-spacing: -0.04em; line-height: 0.98; max-width: 11ch; }
+      .hero h1 { font-size: clamp(42px, 5.6vw, 76px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.0; max-width: 13ch; }
       .hero h1 .accent { background: linear-gradient(90deg, var(--cyan), var(--cyan-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
       .hero-sub { margin-top: 24px; max-width: 34em; font-size: 20px; line-height: 1.55; font-weight: 300; color: #CBD5E1; }
       .hero-actions { margin-top: 32px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
@@ -180,7 +180,7 @@
       .svc-detail p { color: var(--slate); max-width: 46ch; }
       .svc-detail a { display: inline-block; margin-top: 12px; color: var(--data-blue); font-weight: 700; text-underline-offset: 4px; }
       .svc-stage { position: sticky; top: 104px; border-radius: 20px; background: linear-gradient(140deg, #00AED1 0%, #0E5C77 45%, #0F172A 100%); padding: 40px; min-height: 480px; display: grid; place-items: center; overflow: hidden; }
-      .svc-stage img { background: #fff; border-radius: 12px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55); width: 100%; max-width: 620px; display: none; }
+      .svc-stage img { background: #fff; border-radius: 12px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55); width: 100%; height: auto; max-width: 560px; display: none; }
       .svc-stage img.on { display: block; animation: pop .25s ease-out; }
       .svc-inline-img { display: none; }
 
@@ -199,37 +199,36 @@
       .results-foot a { color: var(--data-blue); font-weight: 700; text-underline-offset: 4px; }
 
       /* Quotes */
-      .quotes { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; }
-      .quote-big blockquote { margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.35; font-weight: 600; letter-spacing: -0.02em; }
-      .quote-big blockquote::before { content: "\201C"; display: block; font-size: 96px; line-height: .6; height: 40px; color: var(--teal); font-weight: 800; }
-      .who { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
-      .who img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
-      .who strong { display: block; font-size: 16px; }
-      .who span { color: var(--slate); font-size: 14px; }
-      .quote-list { display: grid; gap: 28px; }
-      .quote-sm { padding-left: 20px; border-left: 3px solid var(--border); }
-      .quote-sm blockquote { margin: 0; color: var(--slate-dark); font-size: 17px; line-height: 1.55; }
-      .quote-sm .who { margin-top: 12px; }
-      .quote-sm .who img { width: 36px; height: 36px; }
+      .quotes { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 1fr; gap: 24px; }
+      .quote-card { margin: 0; grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+      .quote-card:nth-child(4) { grid-column: 2 / 4; }
+      .quote-card:nth-child(5) { grid-column: 4 / 6; }
+      .quote-card blockquote { margin: 0; font-size: 17px; line-height: 1.6; color: var(--slate-dark); }
+      .quote-card blockquote::before { content: "\201C"; display: block; font-size: 56px; line-height: .8; height: 26px; color: var(--teal); font-weight: 800; }
+      .who { display: flex; align-items: center; gap: 12px; }
+      .who img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
+      .who strong { font-size: 16px; }
 
-      /* Team */
-      .team { background: var(--navy); color: #fff; }
-      .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-      .team-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-      .team-photos figure { margin: 0; }
-      .team-photos img { aspect-ratio: 4 / 5; width: 100%; height: auto; object-fit: cover; border-radius: 14px; }
-      .team-photos figcaption { margin-top: 10px; font-weight: 600; }
-      .team-photos figcaption span { display: block; color: #94A3B8; font-weight: 400; font-size: 14px; }
-      .team h2 { font-size: clamp(34px, 4vw, 52px); font-weight: 800; }
-      .team p { margin-top: 20px; color: #CBD5E1; font-size: 18px; font-weight: 300; line-height: 1.65; max-width: 40em; }
-      .team .team-links { margin-top: 28px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+      /* Leadership */
+      .leaders { padding: 64px 0 80px; background: #fff; }
+      .leaders h2 { text-align: center; font-size: clamp(30px, 3vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 72px; }
+      .leaders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+      .leaders-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .leaders-photos img { width: 100%; height: 280px; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); }
+      .leaders-photos img + img { margin-top: 32px; }
+      .leaders p { color: #475569; font-size: 18px; line-height: 1.65; margin-bottom: 24px; }
+      .leaders-link { display: inline-flex; align-items: center; gap: 8px; color: #0891B2; font-weight: 600; font-size: 18px; text-decoration: none; }
+      .leaders-link:hover { color: #0E7490; }
+      .leaders-link svg { width: 20px; height: 20px; transition: transform .15s; }
+      .leaders-link:hover svg { transform: translateX(4px); }
 
       /* Partners */
       .partners { padding: 48px 0; border-bottom: 1px solid var(--border); }
       .partners .wrap { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; justify-content: space-between; }
       .partners p { color: var(--slate); font-weight: 500; }
-      .partners ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
-      .partners img { height: 34px; width: 110px; object-fit: contain; filter: grayscale(1); opacity: .75; }
+      .partners ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 44px; align-items: center; flex-wrap: wrap; }
+      .partners img { height: 56px; width: auto; max-width: 160px; object-fit: contain; filter: grayscale(1); opacity: .8; }
+      .partners img[alt="Google Partner"] { height: 64px; }
       .partners img:hover { filter: none; opacity: 1; }
 
       /* Contact */
@@ -282,9 +281,17 @@
         .hero-photo::after { background: linear-gradient(0deg, var(--navy) 10%, rgba(15,23,43,.6) 100%); }
         .proof ul { grid-template-columns: 1fr 1fr; row-gap: 24px; }
         .proof li:nth-child(3) { border-left: 0; padding-left: 0; }
-        .services, .quotes, .team-grid, .contact { grid-template-columns: 1fr; }
+        .services, .leaders-grid, .contact { grid-template-columns: 1fr; }
+        .quotes { grid-template-columns: 1fr; grid-auto-rows: auto; }
+        .quote-card, .quote-card:nth-child(4), .quote-card:nth-child(5) { grid-column: auto; }
+        .leaders h2 { margin-bottom: 40px; }
+        .leaders-photos img { height: 200px; }
+        .leaders-photos img + img { margin-top: 24px; }
+        .leaders p { font-size: 16px; }
+        .partners img { height: 44px; }
+        .partners img[alt="Google Partner"] { height: 52px; }
         .svc-stage { display: none; }
-        .svc-inline-img { display: block; margin-top: 16px; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
+        .svc-inline-img { display: block; width: 100%; height: auto; margin-top: 16px; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
         .section { padding: 72px 0; }
         .results thead { display: none; }
         .results, .results tbody, .results tr, .results td { display: block; }
@@ -305,7 +312,7 @@
         .proof b { font-size: 32px; }
         .proof li { padding: 0 16px; }
         .logo-row { grid-template-columns: repeat(3, 1fr); }
-        .team-photos { gap: 12px; }
+        .leaders-photos { gap: 12px; }
         .fit-result .result-links { padding-left: 0; flex-wrap: wrap; }
         .form-box { padding: 8px; }
       }
@@ -354,12 +361,9 @@
           <img src="/assets/f1c6541c745d89933fa4d341c8ac5081c94b589a-bglejf75.webp" alt="" width="1600" height="1066" />
         </div>
         <div class="wrap">
-          <h1>ACES &amp; PIES don't convert. <span class="accent">We do.</span></h1>
+          <h1>We help auto parts stores <span class="accent">sell more online.</span></h1>
           <p class="hero-sub">Fitment search, catalog data, Shopify builds and marketing for automotive aftermarket retailers. Built by operators who've sold parts online since 2004.</p>
-          <div class="hero-actions">
-            <a class="btn btn-cta" href="#contact-us">Get a free platform audit</a>
-            <a class="link-quiet" href="/portfolio">See client results</a>
-          </div>
+          
 
           <div class="fit" id="fit">
             <div class="fit-head">
@@ -497,8 +501,8 @@
       <section class="section tint" id="results">
         <div class="wrap">
           <div class="section-head">
-            <h2>Results from real stores</h2>
-            <p>Numbers from client accounts, not projections.</p>
+            <h2>ACES &amp; PIES don't convert. We do.</h2>
+            <p>Real numbers from client stores, not projections.</p>
           </div>
           <table class="results">
             <thead><tr><th scope="col">Client</th><th scope="col">Result</th><th scope="col">Result</th></tr></thead>
@@ -517,51 +521,48 @@
         </div>
       </section>
 
-      <section class="section" id="reviews">
+      <section class="section tint" id="reviews">
         <div class="wrap">
           <div class="section-head">
             <h2>What clients say</h2>
           </div>
           <div class="quotes">
-            <figure class="quote-big" style="margin:0">
+            <figure class="quote-card">
               <blockquote>I've used them all and the SearchAuto app is the clear winner. We've tried all of the systems in the industry, from eTools to WSM, aspdotnet to customized Magento, from Convermax to some WordPress YMM apps, and we finally, finally found an app that does what we were looking for. The support is top-notch.</blockquote>
-              <figcaption class="who"><img src="/assets/moab-review-1jxduuo3.webp" alt="" loading="lazy" /><div><strong>Moab Offroad</strong><span>Fitment Lookup App</span></div></figcaption>
+              <figcaption class="who"><img src="/assets/moab-review-1jxduuo3.webp" alt="" loading="lazy" width="44" height="44" /><strong>Moab Offroad</strong></figcaption>
             </figure>
-            <div class="quote-list">
-              <figure class="quote-sm" style="margin:0">
-                <blockquote>Another record month of sales! Thanks team. The support has been great, we appreciate you more than you know and highly recommend Search Auto!</blockquote>
-                <figcaption class="who"><img src="/assets/usdp-avatar-bgrgcz7k.webp" alt="" loading="lazy" /><div><strong>US Diesel Parts</strong></div></figcaption>
-              </figure>
-              <figure class="quote-sm" style="margin:0">
-                <blockquote>We're so happy with these last several months of sales, we need to keep looking to hire people to keep up with the demand.</blockquote>
-                <figcaption class="who"><img src="/assets/rudys-avatar-cvcoyhq3.webp" alt="" loading="lazy" /><div><strong>Rudy's Performance</strong></div></figcaption>
-              </figure>
-              <figure class="quote-sm" style="margin:0">
-                <blockquote>Awesome app! If you need year, make and model functionality for selecting products, then this app is it! The support is second to none. The Searchalytics crew are extremely knowledgeable and are great to work with! I would give them 6 Stars if I could!</blockquote>
-                <figcaption class="who"><img src="/assets/flextread-review-bf4mk8wh.webp" alt="" loading="lazy" /><div><strong>FlexTread</strong></div></figcaption>
-              </figure>
-              <figure class="quote-sm" style="margin:0">
-                <blockquote>Definitely the most fun group that I have had the pleasure of working with!</blockquote>
-                <figcaption class="who"><img src="/assets/legendary-review-buqiv71d.webp" alt="" loading="lazy" /><div><strong>Legendary Auto Interiors</strong></div></figcaption>
-              </figure>
-            </div>
+            <figure class="quote-card">
+              <blockquote>Another record month of sales! Thanks team. The support has been great, we appreciate you more than you know and highly recommend Search Auto!</blockquote>
+              <figcaption class="who"><img src="/assets/usdp-avatar-bgrgcz7k.webp" alt="" loading="lazy" width="44" height="44" /><strong>US Diesel Parts</strong></figcaption>
+            </figure>
+            <figure class="quote-card">
+              <blockquote>We're so happy with these last several months of sales, we need to keep looking to hire people to keep up with the demand.</blockquote>
+              <figcaption class="who"><img src="/assets/rudys-avatar-cvcoyhq3.webp" alt="" loading="lazy" width="44" height="44" /><strong>Rudy's Performance</strong></figcaption>
+            </figure>
+            <figure class="quote-card">
+              <blockquote>Awesome app! If you need year, make and model functionality for selecting products, then this app is it! The support is second to none. The Searchalytics crew are extremely knowledgeable and are great to work with! I would give them 6 Stars if I could!</blockquote>
+              <figcaption class="who"><img src="/assets/flextread-review-bf4mk8wh.webp" alt="" loading="lazy" width="44" height="44" /><strong>FlexTread</strong></figcaption>
+            </figure>
+            <figure class="quote-card">
+              <blockquote>Definitely the most fun group that I have had the pleasure of working with!</blockquote>
+              <figcaption class="who"><img src="/assets/legendary-review-buqiv71d.webp" alt="" loading="lazy" width="44" height="44" /><strong>Legendary Auto Interiors</strong></figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      <section class="section team" id="team">
-        <div class="wrap team-grid">
-          <div class="team-photos">
-            <figure><img src="/assets/1666922772779-bwvjeuyu.webp" alt="Stuart" loading="lazy" width="560" height="560" /><figcaption>Stuart</figcaption></figure>
-            <figure><img src="/assets/1646267188903-9s2zpkpv.webp" alt="Joey" loading="lazy" width="800" height="800" /><figcaption>Joey</figcaption></figure>
-          </div>
-          <div>
-            <h2>We've run parts stores. That's why this works.</h2>
-            <p>Stuart and Joey started working together in 2009 and grew a startup to $250M selling running boards and tonneau covers, a business that became part of RealTruck through its acquisition by Truck Hero in 2015. Since 2004 we've launched private label brands like Ionic Automotive, Gator Covers and Havoc Offroad, built and sold businesses, and ran one of the largest aftermarket eCommerce retailers in the industry.</p>
-            <p>Working with Search Auto means working with people who've actually done it, not consultants who read about it.</p>
-            <div class="team-links">
-              <a class="btn btn-cta" href="#contact-us">Let's Talk</a>
-              <a class="link-quiet" href="/about">Read the full story</a>
+      <section class="leaders" id="team">
+        <div class="wrap">
+          <h2>Our Leadership</h2>
+          <div class="leaders-grid">
+            <div class="leaders-photos">
+              <img src="/assets/1666922772779-bwvjeuyu.webp" alt="Stuart and Joey" loading="lazy" />
+              <img src="/assets/1646267188903-9s2zpkpv.webp" alt="Search Auto team" loading="lazy" />
+            </div>
+            <div>
+              <p>Stuart and Joey started working together in 2009 and grew a startup to $250M selling running boards and tonneau covers - a business that became part of RealTruck through its acquisition by Truck Hero in 2015. Since 2004 we&#x27;ve launched private label brands like Ionic Automotive, Gator Covers, and Havoc Offroad, built and sold businesses, and ran one of the largest aftermarket eCommerce retailers in the industry.</p>
+              <p>Partnering with Search Auto means working with a team that&#x27;s actually been there, done that.</p>
+              <a class="leaders-link" href="/about">Read the full story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             </div>
           </div>
         </div>
@@ -571,9 +572,9 @@
         <div class="wrap">
           <p>Partners and memberships</p>
           <ul>
-            <li><img src="/assets/067df3563c5108347fa60cc35b001ab931077640-bgry7bsq.webp" alt="Shopify Partner" loading="lazy" /></li>
-            <li><img src="/assets/87464d6936c2201860f1127aeaea5505e8285ad7-bdhsnekd.webp" alt="Google Partner" loading="lazy" /></li>
-            <li><img src="/assets/2597ecdb9a2fb13bd5db528ef3c225ba92d5bd6f-cpiizphs.webp" alt="Klaviyo Partner" loading="lazy" /></li>
+            <li><img src="/assets/partner-shopify.webp" alt="Shopify Partner" loading="lazy" /></li>
+            <li><img src="/assets/partner-google.webp" alt="Google Partner" loading="lazy" /></li>
+            <li><img src="/assets/partner-klaviyo.webp" alt="Klaviyo Partner" loading="lazy" /></li>
             <li><img src="/assets/89b100c96d2ff2756dad4cbc76341a8f5b1f9dd6-ccwj8fl1.webp" alt="SEMA member" loading="lazy" /></li>
             <li><img src="/assets/suredone-partner-logo.webp" alt="SureDone Partner" loading="lazy" /></li>
             <li><img src="/assets/feedstation-partner-logo.webp" alt="FeedStation Partner" loading="lazy" /></li>
