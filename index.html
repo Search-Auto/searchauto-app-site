@@ -198,16 +198,25 @@
       .results-foot { margin-top: 28px; }
       .results-foot a { color: var(--data-blue); font-weight: 700; text-underline-offset: 4px; }
 
-      /* Quotes */
-      .quotes { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 1fr; gap: 24px; }
-      .quote-card { margin: 0; grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
-      .quote-card:nth-child(4) { grid-column: 2 / 4; }
-      .quote-card:nth-child(5) { grid-column: 4 / 6; }
+      /* Quotes carousel */
+      .reviews-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+      .reviews-head .section-head { margin-bottom: 0; }
+      .car-btns { display: flex; gap: 10px; flex: none; }
+      .car-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #CBD5E1; background: #fff; color: var(--navy); display: grid; place-items: center; cursor: pointer; }
+      .car-btn:hover:not(:disabled) { border-color: var(--navy); }
+      .car-btn:disabled { opacity: .35; cursor: default; }
+      .car-btn svg { width: 20px; height: 20px; }
+      .quotes { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 2px 8px; margin: -4px -2px 0; }
+      .quotes::-webkit-scrollbar { display: none; }
+      .quote-card { margin: 0; flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
       .quote-card blockquote { margin: 0; font-size: 17px; line-height: 1.6; color: var(--slate-dark); }
       .quote-card blockquote::before { content: "\201C"; display: block; font-size: 56px; line-height: .8; height: 26px; color: var(--teal); font-weight: 800; }
       .who { display: flex; align-items: center; gap: 12px; }
       .who img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
       .who strong { font-size: 16px; }
+      .car-dots { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
+      .car-dots button { width: 10px; height: 10px; padding: 0; border-radius: 999px; border: 0; background: #CBD5E1; cursor: pointer; transition: width .2s, background .2s; }
+      .car-dots button[aria-current="true"] { width: 28px; background: var(--teal); }
 
       /* Leadership */
       .leaders { padding: 64px 0 80px; background: #fff; }
@@ -282,8 +291,7 @@
         .proof ul { grid-template-columns: 1fr 1fr; row-gap: 24px; }
         .proof li:nth-child(3) { border-left: 0; padding-left: 0; }
         .services, .leaders-grid, .contact { grid-template-columns: 1fr; }
-        .quotes { grid-template-columns: 1fr; grid-auto-rows: auto; }
-        .quote-card, .quote-card:nth-child(4), .quote-card:nth-child(5) { grid-column: auto; }
+        .quote-card { flex-basis: calc((100% - 24px) / 2); }
         .leaders h2 { margin-bottom: 40px; }
         .leaders-photos img { height: 200px; }
         .leaders-photos img + img { margin-top: 24px; }
@@ -313,6 +321,8 @@
         .proof li { padding: 0 16px; }
         .logo-row { grid-template-columns: repeat(3, 1fr); }
         .leaders-photos { gap: 12px; }
+        .quote-card { flex-basis: 86%; padding: 24px; }
+        .reviews-head .car-btns { display: none; }
         .fit-result .result-links { padding-left: 0; flex-wrap: wrap; }
         .form-box { padding: 8px; }
       }
@@ -523,10 +533,16 @@
 
       <section class="section tint" id="reviews">
         <div class="wrap">
-          <div class="section-head">
-            <h2>What clients say</h2>
+          <div class="reviews-head">
+            <div class="section-head">
+              <h2>What clients say</h2>
+            </div>
+            <div class="car-btns">
+              <button class="car-btn" type="button" id="car-prev" aria-label="Previous reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button class="car-btn" type="button" id="car-next" aria-label="Next reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
           </div>
-          <div class="quotes">
+          <div class="quotes" id="quotes" tabindex="0" aria-label="Client reviews">
             <figure class="quote-card">
               <blockquote>I've used them all and the SearchAuto app is the clear winner. We've tried all of the systems in the industry, from eTools to WSM, aspdotnet to customized Magento, from Convermax to some WordPress YMM apps, and we finally, finally found an app that does what we were looking for. The support is top-notch.</blockquote>
               <figcaption class="who"><img src="/assets/moab-review-1jxduuo3.webp" alt="" loading="lazy" width="44" height="44" /><strong>Moab Offroad</strong></figcaption>
@@ -548,6 +564,7 @@
               <figcaption class="who"><img src="/assets/legendary-review-buqiv71d.webp" alt="" loading="lazy" width="44" height="44" /><strong>Legendary Auto Interiors</strong></figcaption>
             </figure>
           </div>
+          <div class="car-dots" id="car-dots"></div>
         </div>
       </section>
 
@@ -679,6 +696,43 @@
           });
           t.tabIndex = i === 0 ? 0 : -1;
         });
+
+        // Reviews carousel
+        var track = document.getElementById('quotes');
+        var cards = track.querySelectorAll('.quote-card');
+        var prev = document.getElementById('car-prev');
+        var next = document.getElementById('car-next');
+        var dotsBox = document.getElementById('car-dots');
+        function step() { return cards[1].offsetLeft - cards[0].offsetLeft; }
+        function perView() { return Math.max(1, Math.round(track.clientWidth / step())); }
+        function pages() { return Math.max(1, cards.length - perView() + 1); }
+        function current() { return Math.round(track.scrollLeft / step()); }
+        function buildDots() {
+          dotsBox.innerHTML = '';
+          for (var i = 0; i < pages(); i++) {
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.setAttribute('aria-label', 'Show review ' + (i + 1));
+            (function (i) { d.addEventListener('click', function () { track.scrollTo({ left: i * step() }); }); })(i);
+            dotsBox.appendChild(d);
+          }
+          sync();
+        }
+        function sync() {
+          var c = Math.min(current(), pages() - 1);
+          dotsBox.querySelectorAll('button').forEach(function (d, i) { d.setAttribute('aria-current', i === c ? 'true' : 'false'); });
+          prev.disabled = track.scrollLeft <= 2;
+          next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        }
+        prev.addEventListener('click', function () { track.scrollBy({ left: -step() }); });
+        next.addEventListener('click', function () { track.scrollBy({ left: step() }); });
+        track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+        track.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step() }); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step() }); }
+        });
+        window.addEventListener('resize', buildDots);
+        buildDots();
 
         // Fit check
         var form = document.getElementById('fit-form');
