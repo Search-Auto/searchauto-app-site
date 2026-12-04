@@ -50,7 +50,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" />
-    <link rel="preload" as="image" href="/assets/kb-hero-desktop.webp" media="(min-width: 901px)" />
+    <link rel="preload" as="image" href="/assets/kb-option-groups.webp" />
     <style>
       :root {
         --navy: #0F172B;
@@ -109,109 +109,6 @@
       .menu-toggle { display: none; background: none; border: 0; color: #fff; padding: 8px; cursor: pointer; }
       .menu-toggle svg { width: 26px; height: 26px; }
 
-      /* Hero */
-      .hero { position: relative; color: #fff; background: var(--navy) url("/assets/kb-hero-desktop.webp") no-repeat right center / cover; overflow: hidden; }
-      .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 23, 43, 0.85) 0%, rgba(15, 23, 43, 0.35) 55%, rgba(15, 23, 43, 0) 75%); }
-      .hero .wrap { position: relative; padding-top: 112px; padding-bottom: 112px; min-height: 600px; display: flex; flex-direction: column; justify-content: center; }
-      .hero h1 { max-width: 13em; font-size: clamp(40px, 5vw, 66px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.03; }
-      .hero h1 .accent { background: linear-gradient(90deg, var(--cyan), var(--cyan-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-      .hero-sub { margin-top: 24px; max-width: 32em; font-size: 20px; line-height: 1.55; font-weight: 300; color: #CBD5E1; }
-      .hero-actions { margin-top: 36px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-      .hero-mobile { display: none; }
-
-      /* Proof strip */
-      .proof { background: var(--navy); color: #fff; border-top: 1px solid rgba(255,255,255,.08); }
-      .proof ul { list-style: none; margin: 0; padding: 32px 0; display: grid; grid-template-columns: repeat(3, 1fr); }
-      .proof li { padding: 4px 24px; border-left: 1px solid rgba(255,255,255,.12); }
-      .proof li:first-child { border-left: 0; padding-left: 0; }
-      .proof b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
-      .proof span { display: block; margin-top: 4px; color: #94A3B8; font-size: 15px; line-height: 1.45; }
-
-      /* Sections */
-      .section { padding: 104px 0; }
-      .section-head { max-width: 1040px; margin-bottom: 56px; }
-      .section-head h2 { font-size: clamp(34px, 4.2vw, 52px); font-weight: 800; }
-      .section-head p { margin-top: 16px; max-width: 40em; font-size: 19px; color: var(--slate); }
-      .tint { background: var(--off-white); }
-
-      /* Why */
-      .why { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-      .why h2 { font-size: clamp(32px, 3.6vw, 44px); font-weight: 800; }
-      .why p { margin-top: 18px; color: var(--slate); font-size: 18px; }
-      .compare { display: grid; gap: 16px; }
-      .compare div { border-radius: 16px; padding: 24px 26px; border: 1px solid var(--border); background: #fff; }
-      .compare div.ours { background: var(--navy); border-color: var(--navy); color: #fff; }
-      .compare h3 { font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; color: var(--slate); }
-      .compare .ours h3 { color: var(--cyan); }
-      .compare ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-      .compare li { position: relative; padding-left: 28px; line-height: 1.5; }
-      .compare li svg { position: absolute; left: 0; top: 3px; width: 18px; height: 18px; }
-      .compare .theirs li { color: var(--slate); }
-      .compare .theirs svg { color: #94A3B8; }
-      .compare .ours li { color: #E2E8F0; }
-      .compare .ours svg { color: var(--cyan); }
-
-      /* Features */
-      .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-      .feature + .feature { margin-top: 96px; }
-      .feature.flip .feature-img { order: 2; }
-      .feature-img img { width: 100%; height: auto; border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(15, 23, 43, 0.55); }
-      .feature .kicker { font-size: 14px; font-weight: 700; color: var(--data-blue); text-transform: uppercase; letter-spacing: .04em; }
-      .feature h3 { margin-top: 10px; font-size: clamp(28px, 3vw, 38px); font-weight: 800; }
-      .feature p { margin-top: 16px; color: var(--slate); font-size: 18px; text-wrap: pretty; }
-      .ticks li { text-wrap: pretty; }
-      .ticks { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
-      .ticks li { position: relative; padding-left: 32px; line-height: 1.5; }
-      .ticks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #E0F7FB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230092B8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") no-repeat center / 14px; }
-
-      /* Storefront */
-      .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
-      .shots figure { margin: 0; display: flex; flex-direction: column; }
-      .shots .frame { flex: 1; display: grid; place-items: center; padding: 32px; border-radius: 20px; background: var(--off-white); border: 1px solid var(--border); }
-      .shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: #fff; box-shadow: 0 24px 48px -30px rgba(15, 23, 43, 0.4); }
-      .shots figcaption { margin-top: 14px; color: var(--slate); font-size: 15px; }
-      .shots figcaption strong { color: var(--navy); }
-
-      /* Use cases */
-      .uses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-      .uses li { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
-      .uses .tile { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, #00B8DB, #155DFC); color: #fff; }
-      .uses .tile svg { width: 22px; height: 22px; }
-      .uses h3 { margin-top: 18px; font-size: 19px; letter-spacing: -0.01em; }
-      .uses p { margin-top: 8px; color: var(--slate); font-size: 15px; line-height: 1.55; }
-
-      /* Steps */
-      .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: step; }
-      .steps li { position: relative; border-top: 3px solid var(--navy); padding-top: 24px; }
-      .steps li::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; }
-      .steps h3 { margin-top: 18px; font-size: 22px; }
-      .steps p { margin-top: 8px; color: var(--slate); }
-
-      /* Pricing */
-      .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px; margin: 0 auto; }
-      #pricing .section-head { margin-left: auto; margin-right: auto; text-align: center; }
-      #pricing .section-head p { margin-left: auto; margin-right: auto; }
-      .plans-note { text-align: center; }
-      .plan { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; }
-      .plan h3 { font-size: 22px; }
-      .plan .for { margin-top: 6px; color: var(--slate); font-size: 15px; min-height: 48px; line-height: 1.6; }
-      .price { margin-top: 24px; display: flex; align-items: baseline; gap: 6px; }
-      .price b { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-      .price span { color: var(--slate); font-weight: 500; }
-      .plan .ticks { margin: 28px 0 0; }
-      .plan .ticks .lead { padding-left: 0; font-weight: 700; }
-      .plan .ticks .lead::before { display: none; }
-      .plans-note { margin-top: 20px; color: var(--slate); font-size: 15px; }
-
-      /* FAQ */
-      .faq { max-width: 860px; border-top: 1px solid var(--border); }
-      .faq details { border-bottom: 1px solid var(--border); }
-      .faq summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; font-size: 19px; font-weight: 700; position: relative; }
-      .faq summary::-webkit-details-marker { display: none; }
-      .faq summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F172B' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") no-repeat center / contain; transition: transform .2s; }
-      .faq details[open] summary::after { transform: rotate(45deg); }
-      .faq details p { padding: 0 40px 24px 0; color: var(--slate); font-size: 17px; }
-
       /* Contact */
       .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
       .contact h2 { font-size: clamp(40px, 4.6vw, 60px); font-weight: 900; }
@@ -241,9 +138,87 @@
       .copyright { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1E293B; color: #94A3B8; font-size: 14px; }
 
 
-      /* Responsive */
-      @media (max-width: 1080px) {
-        .uses { grid-template-columns: 1fr 1fr; }
+      /* App listing layout */
+      .listing { padding: 48px 0 0; }
+      .app-head { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
+      .app-head > * { min-width: 0; }
+      .app-card { position: sticky; top: 96px; }
+      .app-id { display: flex; gap: 16px; align-items: center; }
+      .app-icon { width: 72px; height: 72px; border-radius: 16px; overflow: hidden; flex: none; box-shadow: 0 6px 18px -8px rgba(15,23,43,.5); background: var(--navy); }
+      .app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .app-id h1 { font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; }
+      .app-id p { font-size: 14px; color: var(--slate); margin-top: 2px; }
+      .app-id p a { color: var(--data-blue); text-decoration: none; font-weight: 600; }
+      .facts { margin: 24px 0; border-top: 1px solid var(--border); }
+      .facts div { padding: 16px 0; border-bottom: 1px solid var(--border); }
+      .facts dt { font-size: 13px; font-weight: 700; color: var(--navy); }
+      .facts dd { margin: 4px 0 0; font-size: 15px; color: var(--slate); line-height: 1.5; }
+      .facts dd b { color: var(--navy); }
+      .app-card .btn { width: 100%; }
+      .app-card .sub-cta { display: block; margin-top: 12px; text-align: center; font-size: 14px; color: var(--slate); }
+      .app-card .sub-cta a { color: var(--data-blue); font-weight: 600; text-decoration: none; }
+
+      .gallery-main { border-radius: 16px; overflow: hidden; background: var(--navy); aspect-ratio: 1000 / 740; }
+      .gallery-main img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .thumbs { margin-top: 12px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+      .thumbs button { padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: var(--navy); cursor: pointer; aspect-ratio: 1000 / 740; }
+      .thumbs button[aria-current="true"] { border-color: var(--data-blue); }
+      .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .lede { margin-top: 40px; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+      .lede-sub { margin-top: 14px; font-size: 18px; color: var(--slate); max-width: 44em; }
+      .keyfeat { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
+      .keyfeat li { position: relative; padding-left: 34px; font-size: 17px; line-height: 1.5; }
+      .keyfeat li::before { content: ""; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #E0F7FB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230092B8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") no-repeat center / 14px; }
+
+      .block { padding: 56px 0; border-top: 1px solid var(--border); }
+      .block:first-of-type { border-top: 0; }
+      .block h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+      .block > p.intro { margin-top: 8px; color: var(--slate); font-size: 16px; }
+      .detail-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .detail { border: 1px solid var(--border); border-radius: 14px; padding: 22px; background: #fff; }
+      .detail h3 { font-size: 17px; letter-spacing: -0.01em; }
+      .detail p { margin-top: 6px; color: var(--slate); font-size: 15px; line-height: 1.55; }
+      .plans { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .plan { border: 1px solid var(--border); border-radius: 14px; padding: 24px; background: #fff; }
+      .plan h3 { font-size: 18px; }
+      .plan .price { margin-top: 10px; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; }
+      .plan .price span { font-size: 15px; font-weight: 500; color: var(--slate); letter-spacing: 0; }
+      .plan .trial { font-size: 14px; color: var(--slate); margin-top: 2px; }
+      .plan ul { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+      .plan li { font-size: 15px; line-height: 1.5; color: var(--navy); }
+      .plan li.muted { color: var(--slate); font-weight: 600; }
+      .plans-note { margin-top: 14px; font-size: 14px; color: var(--slate); }
+      .shots { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+      .shots figure { margin: 0; display: flex; flex-direction: column; }
+      .shots .frame { flex: 1; display: grid; place-items: center; padding: 20px; border-radius: 14px; background: var(--off-white); border: 1px solid var(--border); }
+      .shots img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+      .shots figcaption { margin-top: 10px; color: var(--slate); font-size: 14px; }
+      .faq { margin-top: 20px; border-top: 1px solid var(--border); }
+      .faq details { border-bottom: 1px solid var(--border); }
+      .faq summary { list-style: none; cursor: pointer; padding: 18px 36px 18px 0; font-size: 17px; font-weight: 700; position: relative; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 400; color: var(--slate); }
+      .faq details[open] summary::after { content: "–"; }
+      .faq details p { padding: 0 36px 18px 0; color: var(--slate); font-size: 16px; }
+      .support { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .support a { display: block; border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-decoration: none; color: var(--navy); background: #fff; }
+      .support a:hover { border-color: var(--data-blue); }
+      .support b { display: block; font-size: 16px; }
+      .support span { display: block; margin-top: 4px; font-size: 14px; color: var(--slate); }
+      .more { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .more a { display: flex; gap: 16px; align-items: center; border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-decoration: none; color: var(--navy); background: #fff; }
+      .more a:hover { border-color: var(--data-blue); }
+      .more .ico { width: 52px; height: 52px; border-radius: 12px; flex: none; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #00B8DB, #155DFC); }
+      .more .ico svg { width: 24px; height: 24px; }
+      .more b { display: block; font-size: 16px; }
+      .more span { display: block; margin-top: 2px; font-size: 14px; color: var(--slate); }
+      .section { padding: 80px 0; }
+      .tint { background: var(--off-white); }
+
+      @media (max-width: 960px) {
+        .app-head { grid-template-columns: 1fr; gap: 32px; }
+        .app-card { position: static; }
       }
       @media (max-width: 900px) {
         .nav-links, .nav .btn-desktop { display: none; }
@@ -254,34 +229,18 @@
         .nav.open .drop-menu span { display: none; }
         .nav.open .nav-cta { display: block; padding-top: 16px; }
         .nav.open .nav-cta .btn { width: 100%; }
-        .hero { background-image: none; background: radial-gradient(120% 90% at 0% 0%, rgba(0, 174, 209, 0.38) 0%, rgba(14, 92, 119, 0.25) 35%, rgba(15, 23, 42, 0) 70%), var(--navy); }
-        .hero::before { display: none; }
-        .hero .wrap { min-height: 0; padding-top: 56px; padding-bottom: 0; }
-        .hero-mobile { display: block; width: 100%; max-width: 420px; height: auto; margin: 24px auto 0; }
-        .proof ul { grid-template-columns: 1fr; row-gap: 20px; }
-        .proof li { border-left: 0; padding: 0; }
-        .why, .feature, .shots, .contact { grid-template-columns: 1fr; }
-        .why { gap: 32px; }
-        .feature { gap: 28px; }
-        .feature.flip .feature-img { order: 0; }
-        .feature + .feature { margin-top: 72px; }
-        .steps, .plans { grid-template-columns: 1fr; }
-        .plan .for { min-height: 0; }
-        .section { padding: 72px 0; }
+        .contact { grid-template-columns: 1fr; }
         .foot-grid { grid-template-columns: 1fr 1fr; }
         .foot-grid > div:first-child { grid-column: 1 / -1; }
+        .section { padding: 64px 0; }
       }
       @media (min-width: 901px) { .nav-cta { display: none; } }
-      @media (max-width: 560px) {
-        .hero h1 { font-size: 38px; }
-        .hero-sub { font-size: 18px; }
-        .section-head h2 { font-size: 32px; }
+      @media (max-width: 640px) {
+        .listing { padding-top: 24px; }
+        .thumbs { grid-template-columns: repeat(7, 72px); overflow-x: auto; }
+        .detail-grid, .plans, .shots, .support, .more { grid-template-columns: 1fr; }
+        .lede { font-size: 26px; }
         .contact h2 { font-size: 36px; }
-        .proof ul { grid-template-columns: 1fr; }
-        .proof li, .proof li:nth-child(3) { border-left: 0; padding: 0; }
-        .uses { grid-template-columns: 1fr; }
-        .faq summary { font-size: 17px; }
-        .shots .frame { padding: 16px; }
         .form-box { padding: 8px; }
       }
     </style>
@@ -325,222 +284,132 @@
     </header>
 
     <main>
-      <section class="hero">
-        <div class="wrap">
-          <h1>Easily Manage Kits, Bundles and Core Charges <span class="accent">on Shopify</span></h1>
-          <p class="hero-sub">Shoppers pick their add-ons, build the kit, see what they save and pay the core deposit, all in one add to cart.</p>
-          <div class="hero-actions">
+      <div class="wrap listing">
+        <div class="app-head">
+          <aside class="app-card">
+            <div class="app-id">
+              <div class="app-icon"><img src="/assets/kb-hero-mobile.webp" alt="" width="72" height="72" /></div>
+              <div>
+                <h1>Search Auto Kits &amp; Bundles</h1>
+                <p>by <a href="/">Search Auto</a></p>
+              </div>
+            </div>
+            <dl class="facts">
+              <div><dt>Pricing</dt><dd><b>From $89/month</b>. 5-day free trial.</dd></div>
+              <div><dt>Highlights</dt><dd>Works in your theme with app blocks, no code. Managed right on the product in Shopify admin.</dd></div>
+              <div><dt>Works with</dt><dd>Any Shopify plan. No Plus needed.</dd></div>
+              <div><dt>Built for</dt><dd>Auto parts stores selling kits, add-ons and reman parts with cores.</dd></div>
+            </dl>
             <a class="btn btn-cta" href="#contact-us">Show Me How</a>
-            <a class="link-quiet" href="#features">See what it does</a>
-          </div>
-          <img class="hero-mobile" src="/assets/kb-hero-mobile.webp" alt="" width="800" height="800" loading="lazy" />
-        </div>
-      </section>
+            <span class="sub-cta">or <a href="#pricing">see plans</a></span>
+          </aside>
 
-      <section class="proof" aria-label="Highlights">
-        <div class="wrap">
-          <ul>
-            <li><b>AI connector (MCP)</b><span>Build options by prompting Claude or ChatGPT. Every change is previewed before it saves.</span></li>
-            <li><b>Options live on the product</b><span>Stored in your product and variant metafields.</span></li>
-            <li><b>Bulk edit with a CSV</b><span>Export, edit, preview every change, then import.</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section tint" id="features">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>What it does</h2>
-            <p>Four pieces that cover how parts actually get sold: in kits, with add-ons, and with a core going back.</p>
-          </div>
-
-          <div class="feature">
-            <div class="feature-img"><img src="/assets/kb-option-groups.webp" alt="Option group editor with group name, pick-one type, help text, a no-thanks label and a lift pump item set to 5% off" width="1000" height="740" loading="lazy" /></div>
-            <div>
-              <span class="kicker">Option groups</span>
-              <h3>Build the kit right on the product</h3>
-              <p>Set up groups like Fuel system, Cooling or Install parts. Shoppers pick one, pick several or skip it.</p>
-              <ul class="ticks">
-                <li>Pick-one or multi-select groups, required or optional</li>
-                <li>Help text and your own "no thanks" wording, like "No lift pump, I already have one"</li>
-                <li>Set quantities and which items start checked</li>
-                <li>Edit it on the product page in Shopify admin</li>
-              </ul>
+          <div class="app-main">
+            <div class="gallery">
+              <div class="gallery-main"><img id="gallery-main" src="/assets/kb-option-groups.webp" alt="Option group editor with group name, pick-one type, help text, a no-thanks label and a lift pump item set to 5% off" width="1000" height="740" /></div>
+              <div class="thumbs" role="list">
+                <button type="button" aria-current="true" data-src="/assets/kb-option-groups.webp" data-alt="Option group editor with group name, pick-one type, help text, a no-thanks label and a lift pump item set to 5% off"><img src="/assets/kb-option-groups.webp" alt="Option groups" loading="lazy" /></button>
+                <button type="button" data-src="/assets/kb-bundle-savings.webp" data-alt="Rock guard add-on showing $272.00 crossed out, $244.80 and a Save 10% badge, with a build total of $1,083.80"><img src="/assets/kb-bundle-savings.webp" alt="Bundle savings" loading="lazy" /></button>
+                <button type="button" data-src="/assets/kb-catalog-picker.webp" data-alt="Add products window searching the store catalog"><img src="/assets/kb-catalog-picker.webp" alt="Catalog picker" loading="lazy" /></button>
+                <button type="button" data-src="/assets/kb-core-deposits.webp" data-alt="Upgraded EGR Cooler (reman) add-on at $689.00 with a $150.00 refundable core"><img src="/assets/kb-core-deposits.webp" alt="Core deposits" loading="lazy" /></button>
+                <button type="button" data-src="/assets/kb-storefront-fbt.webp" data-alt="Frequently bought together box on a live parts store"><img src="/assets/kb-storefront-fbt.webp" alt="Frequently bought together" loading="lazy" /></button>
+                <button type="button" data-src="/assets/kb-storefront-addons.webp" data-alt="Add-on checkboxes on a live parts store"><img src="/assets/kb-storefront-addons.webp" alt="Add-ons" loading="lazy" /></button>
+              </div>
             </div>
-          </div>
 
-          <div class="feature flip">
-            <div class="feature-img"><img src="/assets/kb-bundle-savings.webp" alt="Rock guard add-on showing $272.00 crossed out, $244.80 and a Save 10% badge, with a build total of $1,083.80 and You save $27.20" width="1000" height="740" loading="lazy" /></div>
-            <div>
-              <span class="kicker">Bundle savings</span>
-              <h3>Show them what they save</h3>
-              <p>Give a % off or $ off on any add-on when it's bought with the main part. The shopper sees the savings while they build, and Shopify applies the discount at checkout.</p>
-              <ul class="ticks">
-                <li>Crossed-out price and a Save badge on each discounted add-on</li>
-                <li>A running "Your build" total with what they're saving</li>
-                <li>Your normal product price stays the "Starting at" price on collection pages and in Google Shopping</li>
-              </ul>
-            </div>
-          </div>
+            <p class="lede">Easily manage kits, bundles and core charges on Shopify</p>
+            <p class="lede-sub">Shoppers pick their add-ons, build the kit, see what they save and pay the core deposit, all in one add to cart. Your options live on the product in Shopify, not in a separate app.</p>
+            <ul class="keyfeat">
+              <li>Build-your-own kits with pick-one or pick-several option groups</li>
+              <li>Bundle savings, % off or $ off per add-on, applied at checkout</li>
+              <li>Refundable core charges that go in the cart with the part and follow the quantity</li>
+              <li>Frequently bought together from what your customers actually order</li>
+              <li>Bulk CSV import and export, plus an AI connector for Claude and ChatGPT</li>
+            </ul>
 
-          <div class="feature">
-            <div class="feature-img"><img src="/assets/kb-catalog-picker.webp" alt="Add products window searching the store catalog, listing kits, core charge variants and other products with prices" width="1000" height="740" loading="lazy" /></div>
-            <div>
-              <span class="kicker">Built from your catalog</span>
-              <h3>Use the parts you already sell</h3>
-              <p>Add-ons are real products and variants picked from your store. Price, inventory and SKU come from Shopify, so there's nothing extra to keep in sync.</p>
-              <ul class="ticks">
-                <li>Search and pick products the same way you do in Shopify</li>
-                <li>Each add-on lands in the cart and on the order as its own line</li>
-                <li>Your warehouse picks it like any other order</li>
-              </ul>
-            </div>
-          </div>
+            <section class="block" style="margin-top:56px">
+              <h2>Features</h2>
+              <div class="detail-grid">
+                <div class="detail"><h3>Option groups</h3><p>Required or optional groups, help text, your own "no thanks" wording, quantities and default picks.</p></div>
+                <div class="detail"><h3>Built from your catalog</h3><p>Add-ons are real products with their own SKUs and inventory. Each one lands on the order as its own line.</p></div>
+                <div class="detail"><h3>Core charge rules</h3><p>Any core amount per variant, or set cores for a whole product line by tag.</p></div>
+                <div class="detail"><h3>Clean pricing everywhere else</h3><p>Your normal price stays the "Starting at" price on collection pages and in Google Shopping.</p></div>
+                <div class="detail"><h3>Order safety net</h3><p>Catches new orders missing a core or required add-on. Tag it, hold it, or add the core and send the invoice.</p></div>
+                <div class="detail"><h3>AI connector (MCP)</h3><p>Build options by asking Claude or ChatGPT. Every change is previewed before it saves.</p></div>
+              </div>
+            </section>
 
-          <div class="feature flip">
-            <div class="feature-img"><img src="/assets/kb-core-deposits.webp" alt="Upgraded EGR Cooler (reman) add-on at $689.00 with a $150.00 refundable core shown under it" width="1000" height="740" loading="lazy" /></div>
-            <div>
-              <span class="kicker">Refundable core deposits</span>
-              <h3>Core charges that don't get missed</h3>
-              <p>Attach a core charge to any variant. It shows on the product page, goes in the cart with the part, and follows the quantity if they change it.</p>
-              <ul class="ticks">
-                <li>Any core amount, with as many different amounts as you need</li>
-                <li>Set cores for a whole product line by tag</li>
-                <li>Order check (Pro) catches new orders missing a core. Tag it, hold it, or add the core and send the invoice</li>
-              </ul>
-            </div>
+            <section class="block">
+              <h2>Style to match your theme</h2>
+              <div class="shots">
+                <figure><div class="frame"><img src="/assets/kb-storefront-fbt.webp" alt="Frequently bought together box with two rear differential covers" width="1248" height="1134" loading="lazy" /></div><figcaption>Frequently bought together</figcaption></figure>
+                <figure><div class="frame"><img src="/assets/kb-storefront-addons.webp" alt="Select Add On box with three fuel system add-ons" width="1242" height="820" loading="lazy" /></div><figcaption>Add-ons</figcaption></figure>
+              </div>
+            </section>
+
+            <section class="block" id="pricing">
+              <h2>Pricing</h2>
+              <p class="intro">Billed through Shopify. Change plans any time from inside the app.</p>
+              <div class="plans">
+                <div class="plan">
+                  <h3>Standard</h3>
+                  <p class="price">$89<span>/month</span></p>
+                  <p class="trial">5-day free trial</p>
+                  <ul>
+                    <li>Option groups and build-your-own kits</li>
+                    <li>Bundle savings, % off or $ off</li>
+                    <li>Frequently bought together</li>
+                    <li>Refundable core charges and rules by tag</li>
+                    <li>Bulk CSV import and export</li>
+                  </ul>
+                </div>
+                <div class="plan">
+                  <h3>Pro</h3>
+                  <p class="price">$129<span>/month</span></p>
+                  <p class="trial">5-day free trial</p>
+                  <ul>
+                    <li class="muted">Everything in Standard, plus:</li>
+                    <li>Order safety net</li>
+                    <li>API sync from your PIM or other system</li>
+                    <li>AI connector (MCP)</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section class="block" id="faq">
+              <h2>Questions</h2>
+              <div class="faq">
+                <details><summary>Do I need Shopify Plus?</summary><p>No. Bundle savings run through the app's own Shopify discount, which works on every Shopify plan.</p></details>
+                <details><summary>Will it change my prices on collection pages or in Google Shopping?</summary><p>No. The product's own price is the "Starting at" price on collection pages, product cards and in your feeds. The kit total only shows on the product page, so it doesn't fight with other apps or your Shopping feed.</p></details>
+                <details><summary>Can I move my options over from Hulk Product Options?</summary><p>Yes. We've already moved a parts store's core charges and add-ons off Hulk. Export the current options as a CSV, edit it, check the preview, then import.</p></details>
+                <details><summary>How do core charges show up on the order?</summary><p>The core is its own line on the order, tied to the part it was bought with. When the old part comes back, you refund that line.</p></details>
+                <details><summary>Where are my options stored?</summary><p>In your own Shopify product and variant metafields, right on the product. Not in a separate app database you have to keep in sync.</p></details>
+                <details><summary>Does it work on BigCommerce?</summary><p>This app is Shopify only. On BigCommerce, we build kits and bundles as <a href="/custom-development" style="color: var(--data-blue); font-weight: 600">custom work</a>.</p></details>
+              </div>
+            </section>
+
+            <section class="block">
+              <h2>Support</h2>
+              <div class="support">
+                <a href="#contact-us"><b>Talk to us</b><span>Demo, setup help or moving off another app</span></a>
+                <a href="mailto:dev@searchauto.app"><b>Email support</b><span>dev@searchauto.app</span></a>
+                <a href="/privacy#kits-bundles-app"><b>Privacy policy</b><span>What the app stores and deletes</span></a>
+              </div>
+            </section>
+
+            <section class="block">
+              <h2>More apps by Search Auto</h2>
+              <div class="more">
+                <a href="/fitment-lookup-app"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><b>Fitment Lookup App</b><span>Year/Make/Model search and fitment checks</span></span></a>
+                <a href="/pim"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span><span><b>Search Auto PIM</b><span>Product and fitment data in one place</span></span></a>
+              </div>
+            </section>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section class="section">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Style to Match Your Theme</h2>
-          </div>
-          <div class="shots">
-            <figure>
-              <div class="frame"><img src="/assets/kb-storefront-fbt.webp" alt="Frequently bought together box with two PPE rear differential covers, prices and part numbers, above quantity and Add to Cart" width="1248" height="1134" loading="lazy" /></div>
-              <figcaption><strong>Frequently bought together.</strong> Built from what your customers actually order together.</figcaption>
-            </figure>
-            <figure>
-              <div class="frame"><img src="/assets/kb-storefront-addons.webp" alt="Select Add On box with a FASS monitoring system, heater probe kit and filter pack, each with a checkbox and price" width="1242" height="820" loading="lazy" /></div>
-              <figcaption><strong>Add-ons.</strong> The parts most people need with it, one checkbox away.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="section tint">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Made for easily managing core charges and building your own bundles</h2>
-          </div>
-          <ul class="uses">
-            <li><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.5 4.2"/><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></span><h3>Build-your-own kits</h3><p>Reliability bundles, lift kits, swap kits. Shoppers pick each piece and see one total.</p></li>
-            <li><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><h3>Reman parts with cores</h3><p>Turbos, injectors, EGR coolers. The core deposit is charged with the part every time.</p></li>
-            <li><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><h3>Add-ons</h3><p>Filters, sensors, gaskets and install parts offered right next to Add to Cart.</p></li>
-            <li><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span><h3>Bigger orders</h3><p>Frequently bought together and bundle savings bring up your average order.</p></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap why">
-          <div>
-            <h2>Why we built our own</h2>
-            <p>We ran our clients' stores on the big options apps for years. The options lived in the app, not on the product. So every change got done twice, imports were a mess, and some orders came through without the core charge.</p>
-            <p>So we built the one we wanted. Your add-ons, kits and cores sit on the product in Shopify, and the extra parts are real products from your catalog.</p>
-          </div>
-          <div class="compare">
-            <div class="theirs">
-              <h3>Typical options app</h3>
-              <ul>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Options kept in the app's own database</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Imports and exports that break</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Bulk changes mean one product at a time</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Built for t-shirts, not parts</li>
-              </ul>
-            </div>
-            <div class="ours">
-              <h3>Search Auto Kits &amp; Bundles</h3>
-              <ul>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Options saved on the product in Shopify</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Every add-on is its own line with its own SKU</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>CSV import with a preview before anything changes</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Core charges, kits and add-ons in one app</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section tint">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Set up in three steps</h2>
-            <p>No theme code. No developer.</p>
-          </div>
-          <ol class="steps">
-            <li><h3>Install the app</h3><p>The fields and the bundle discount are set up for you on install.</p></li>
-            <li><h3>Add the block</h3><p>Turn on one app embed and drop the Product options block on your product page in the theme editor.</p></li>
-            <li><h3>Build your bundles</h3><p>Set them up on each product in Shopify admin, load them all at once with a CSV, or ask your AI tool to build them.</p></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section" id="pricing">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Pricing</h2>
-            <p>Two plans, both with a 5-day free trial. Works on any Shopify plan, no Plus needed.</p>
-          </div>
-          <div class="plans">
-            <div class="plan">
-              <h3>Standard</h3>
-              <p class="for">Everything you need to sell kits, add-ons and cores.</p>
-              <p class="price"><b>$89</b><span>/month</span></p>
-              <ul class="ticks">
-                <li>Option groups and build-your-own kits</li>
-                <li>Bundle savings, % off or $ off</li>
-                <li>Frequently bought together</li>
-                <li>Refundable core charges, plus core rules by tag</li>
-                <li>Bulk CSV import and export</li>
-              </ul>
-            </div>
-            <div class="plan">
-              <h3>Pro</h3>
-              <p class="for">For bigger catalogs and stores that sync from other systems.</p>
-              <p class="price"><b>$129</b><span>/month</span></p>
-              <ul class="ticks">
-                <li class="lead">Everything in Standard, plus:</li>
-                <li>Order safety net for missing cores and required add-ons</li>
-                <li>API sync from your PIM or other system</li>
-                <li>AI connector (MCP) for Claude, ChatGPT and other AI tools</li>
-              </ul>
-            </div>
-          </div>
-          <p class="plans-note">Billed through Shopify. Change plans any time from inside the app.</p>
-        </div>
-      </section>
-
-      <section class="section tint" id="faq">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Questions</h2>
-          </div>
-          <div class="faq">
-            <details><summary>Do I need Shopify Plus?</summary><p>No. Bundle savings run through the app's own Shopify discount, which works on every Shopify plan.</p></details>
-            <details><summary>Will it change my prices on collection pages or in Google Shopping?</summary><p>No. The product's own price is the "Starting at" price on collection pages, product cards and in your feeds. The kit total only shows on the product page, so it doesn't fight with other apps or your Shopping feed.</p></details>
-            <details><summary>Can I move my options over from Hulk Product Options?</summary><p>Yes. We've already moved a parts store's core charges and add-ons off Hulk. Export the current options as a CSV, edit it, check the preview, then import.</p></details>
-            <details><summary>How do core charges show up on the order?</summary><p>The core is its own line on the order, tied to the part it was bought with. When the old part comes back, you refund that line.</p></details>
-            <details><summary>Where are my options stored?</summary><p>In your own Shopify product and variant metafields, right on the product. Not in a separate app database you have to keep in sync.</p></details>
-            <details><summary>Does it work on BigCommerce?</summary><p>This app is Shopify only. On BigCommerce, we build kits and bundles as <a href="/custom-development" style="color: var(--data-blue); font-weight: 600">custom work</a>.</p></details>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="contact-us">
+      <section class="section tint" id="contact-us">
         <div class="wrap contact">
           <div>
             <h2>Want it on your store?</h2>
@@ -612,6 +481,17 @@
         });
         nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
           a.addEventListener('click', function () { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); });
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var main = document.getElementById('gallery-main');
+        document.querySelectorAll('.thumbs button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            main.src = b.dataset.src; main.alt = b.dataset.alt;
+            document.querySelectorAll('.thumbs button').forEach(function (x) { x.setAttribute('aria-current', x === b ? 'true' : 'false'); });
+          });
         });
       })();
     </script>
