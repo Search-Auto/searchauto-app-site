@@ -11,4 +11,9 @@
 /shopify      /shopify-auto-parts  301
 /shopify/     /shopify-auto-parts  301
 
+# case studies page was a placeholder; results live on the portfolio page
+/case-studies       /portfolio  301!
+/case-studies/      /portfolio  301!
+/case-studies.html  /portfolio  301!
+
 # Anything else gets a real 404 with the branded page in 404.html.
