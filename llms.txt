@@ -1,6 +1,6 @@
 # Search Auto
 
-> Fitment search, a PIM built for auto parts, Shopify builds and marketing for automotive aftermarket retailers, from a team selling parts online since 2004.
+> Fitment search, a PIM built for auto parts, Shopify builds and marketing for aftermarket brands and retailers, from a team building automotive eCommerce since 2004.
 
 Search Auto is an automotive aftermarket eCommerce agency and software company. It builds and runs tools for auto parts and accessories retailers on Shopify and BigCommerce: a fitment lookup app (Year/Make/Model search), a PIM for catalog and fitment data, platform migrations, integrations, and digital marketing.
 
@@ -12,7 +12,7 @@ Search Auto is an automotive aftermarket eCommerce agency and software company. 
 - [Year/Make/Model Fitment Search App](https://searchauto.app/fitment-lookup-app): Year/Make/Model search, fitment checks on every product page and a saved garage for Shopify and BigCommerce. From $300/mo with no setup fee.
 - [Kits, Bundles & Core Charges App for Shopify](https://searchauto.app/kits-bundles-app): Add-ons, build-your-own kits, bundle savings and refundable core charges on the Shopify product page. Built for auto parts stores. No Shopify Plus needed. Standard $89/mo, Pro $129/mo with an AI connector (MCP).
 - [Custom Apps & Development for Auto Parts](https://searchauto.app/custom-development): Custom apps, storefront features and integrations for auto parts stores on Shopify and BigCommerce, built by a team that only works in automotive.
-- [Automotive Digital Marketing Agency](https://searchauto.app/marketing): Google Ads, Meta Ads, SEO and email for auto parts retailers, run by real people who've sold parts online since 2004. Flat monthly fee, never a cut of ad spend.
+- [Automotive Digital Marketing Agency](https://searchauto.app/marketing): Google Ads, Meta Ads, SEO and email for auto parts retailers, run by real people building automotive eCommerce since 2004. Flat monthly fee, never a cut of ad spend.
 - [Automotive CRM for Leads & Follow-Up](https://searchauto.app/crm): An all-in-one CRM for automotive businesses. Answer leads faster, follow up automatically, and turn more shoppers and local customers into sales.
 - [Automotive PIM for Auto Parts & Fitment Data](https://searchauto.app/pim): The PIM built for auto parts: vehicle fitment, supplier data cleanup, Shopify publishing and product options in one place. Plans from $600/mo.
 - [Auto Parts eCommerce Integrations](https://searchauto.app/integrations): Connect Shopify or BigCommerce to NetSuite, SEMA Data, Turn 14, Keystone, ShipStation and more. Pre-built connectors and custom integrations for auto parts.
