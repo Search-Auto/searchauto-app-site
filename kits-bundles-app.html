@@ -129,6 +129,17 @@
 
       /* Sections */
       .section { padding: 104px 0; }
+      .demo { padding: 96px 0; }
+      #demo .section-head { margin: 0 auto 40px; text-align: center; }
+      #demo .section-head p { margin-left: auto; margin-right: auto; }
+      .demo-video { position: relative; max-width: 960px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--navy); box-shadow: 0 24px 60px rgba(15,23,43,.18); }
+      .demo-video iframe, .demo-play, .demo-play img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .demo-play { padding: 0; cursor: pointer; background: none; }
+      .demo-play img { object-fit: cover; }
+      .demo-play-icon { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 999px; background: linear-gradient(90deg, #FF6900, #FE9A00); box-shadow: 0 10px 30px rgba(255,105,0,.45); transition: transform .2s; }
+      .demo-play-icon::after { content: ""; position: absolute; left: 34px; top: 26px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #fff; }
+      .demo-play:hover .demo-play-icon, .demo-play:focus-visible .demo-play-icon { transform: scale(1.08); }
+      @media (max-width: 640px) { .demo { padding: 64px 0; } .demo-play-icon { width: 64px; height: 64px; margin: -32px 0 0 -32px; } .demo-play-icon::after { left: 26px; top: 20px; border-width: 12px 0 12px 19px; } }
       .section-head { max-width: 1040px; margin-bottom: 56px; }
       .section-head h2 { font-size: clamp(34px, 4.2vw, 52px); font-weight: 800; }
       .section-head p { margin-top: 16px; max-width: 40em; font-size: 19px; color: var(--slate); }
@@ -331,7 +342,7 @@
           <p class="hero-sub">Shoppers pick their add-ons, build the kit, see what they save and pay the core deposit, all in one add to cart.</p>
           <div class="hero-actions">
             <a class="btn btn-cta" href="#contact-us">Show Me How</a>
-            <a class="link-quiet" href="#features">See what it does</a>
+            <a class="link-quiet" href="#demo" data-demo-play>&#9654;&nbsp; Watch the demo</a>
           </div>
           <img class="hero-mobile" src="/assets/kb-hero-mobile.webp" alt="" width="800" height="800" loading="lazy" />
         </div>
@@ -344,6 +355,21 @@
             <li><b>Options live on the product</b><span>Stored in your product and variant metafields.</span></li>
             <li><b>Bulk edit with a CSV</b><span>Export, edit, preview every change, then import.</span></li>
           </ul>
+        </div>
+      </section>
+
+      <section class="demo" id="demo">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>See it in action</h2>
+            <p>A screen-share walkthrough of the app.</p>
+          </div>
+          <div class="demo-video">
+            <button class="demo-play" type="button" data-demo-play aria-label="Play the Kits &amp; Bundles app demo video">
+              <img src="/assets/kb-demo-thumb-20261209.webp" alt="" width="1280" height="720" loading="lazy" />
+              <span class="demo-play-icon" aria-hidden="true"></span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -613,6 +639,26 @@
         nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
           a.addEventListener('click', function () { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); });
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var box = document.querySelector('.demo-video');
+        if (!box) return;
+        function play(e) {
+          if (e) e.preventDefault();
+          document.getElementById('demo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (box.querySelector('iframe')) return;
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/WSxJueETITw?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+          f.title = 'Search Auto Kits & Bundles App demo';
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          box.innerHTML = '';
+          box.appendChild(f);
+          if (window.gtag) window.gtag('event', 'video_play', { video_title: 'Kits & Bundles demo' });
+        }
+        document.querySelectorAll('[data-demo-play]').forEach(function (el) { el.addEventListener('click', play); });
       })();
     </script>
     <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
